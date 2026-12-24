@@ -21,6 +21,48 @@
     <meta property="og:description" content="Learn, Explore & Master Birding" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://birdinglegend.com/house-sparrow/" />
+
+    <style>
+      .wave-bar {
+        display: block;
+        width: 3px;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        background: #b8875c;
+        transform-origin: center;
+      }
+
+      #wave.is-playing .wave-bar {
+        animation: bird-wave 700ms ease-in-out infinite alternate;
+      }
+
+      #wave.is-playing .wave-bar:nth-child(2n) {
+        animation-delay: -350ms;
+      }
+
+      #wave.is-playing .wave-bar:nth-child(3n) {
+        animation-delay: -180ms;
+      }
+
+      @keyframes bird-wave {
+        from {
+          transform: scaleY(0.35);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #wave.is-playing .wave-bar {
+          animation: none;
+        }
+
+        #wave.is-playing .wave-bar:nth-child(n) {
+          transform: scaleY(0.7);
+        }
+      }
+    </style>
   </head>
   <body class="antialiased bg-neutral-800">
     <!-- #region Navbar -->
@@ -134,141 +176,255 @@
     </aside>
     <!-- #endregion -->
     <main class="pt-25">
-      <section class="text-olive-200">
-        <div class="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl items-center px-5 py-8 sm:px-8">
-          <div class="grid w-full gap-x-4 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-            <!-- LEFT: identity -->
-            <div>
-              <nav aria-label="Classification" class="mb-5 text-sm text-olive-200">
-                Passeriformes <span aria-hidden="true" class="mx-1.5 text-olive-200">/</span> Passeridae
+      <section class="bg-neutral-800 text-stone-200">
+        <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+          <!-- SPECIES HEADER -->
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+            <!-- LEFT: BIRD IDENTITY -->
+            <div class="min-w-0">
+              <!-- Classification -->
+              <nav
+                aria-label="Classification"
+                class="mb-8 flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-stone-400"
+              >
+                <a href="/birds/" class="transition-colors hover:text-amber-400"> Birds </a>
+                <span aria-hidden="true" class="text-stone-600">/</span>
+                <span>Passeriformes</span>
+                <span aria-hidden="true" class="text-stone-600">/</span>
+                <span class="text-stone-300">Passeridae</span>
               </nav>
 
+              <!-- Portrait and name -->
               <div class="flex items-start gap-5 sm:gap-8">
-                <!-- Arch-shaped photo: nest-hole window -->
-                <figure class="w-36 shrink-0 sm:w-56">
-                  <img
-                    src="/images/birds/house-sparrow/house-sparrow-male.jpg"
-                    alt="Male house sparrow with grey crown, chestnut nape and black bib"
-                    width="800"
-                    height="1000"
-                    fetchpriority="high"
-                    class="aspect-4/5 w-full bg-olive-200 object-cover shadow-[0_18px_30px_-18px_rgba(42,37,34,0.55)]"
-                  />
+                <figure class="w-[38%] max-w-56 shrink-0">
+                  <div
+                    class="overflow-hidden rounded-t-[7rem] rounded-b-lg border border-white/10 bg-neutral-700 shadow-xl shadow-black/20"
+                  >
+                    <img
+                      src="/images/birds/house-sparrow/house-sparrow-male.jpg"
+                      alt="Male house sparrow with grey crown, chestnut nape and black bib"
+                      width="800"
+                      height="1000"
+                      fetchpriority="high"
+                      class="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <figcaption class="mt-3 text-center text-[10px] uppercase tracking-[0.18em] text-stone-500">
+                    Male · Adult plumage
+                  </figcaption>
                 </figure>
 
-                <div class="min-w-0 pt-2 sm:pt-6">
-                  <h1
-                    class="font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl"
-                  >
-                    House Sparrow
-                  </h1>
-                  <p class="mt-2 text-lg italic text-olive-200 sm:text-xl">Passer domesticus</p>
+                <div class="min-w-0 pt-3 sm:pt-8">
+                  <p class="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-amber-500">Species profile</p>
 
-                  <!-- Conservation status with the IUCN scale -->
+                  <h1
+                    class="font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-4xl font-bold leading-[1.02] tracking-tight text-stone-100 sm:text-5xl lg:text-6xl"
+                  >
+                    House<br class="hidden sm:block" />
+                    Sparrow
+                  </h1>
+
+                  <p class="mt-3 font-serif text-lg italic text-stone-400 sm:text-xl">Passer domesticus</p>
+
+                  <!-- Conservation status -->
                   <a
                     href="https://www.iucnredlist.org/species/103818789/155522130"
-                    class="group mt-5 inline-flex items-center gap-3 rounded-full bg-olive-400 py-1.5 pl-1.5 pr-4 text-sm font-medium focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#7B4326]"
-                    title="IUCN Red List category"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View the IUCN Red List assessment"
+                    class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-neutral-900/60 py-2 pl-2 pr-4 transition-colors hover:border-emerald-700/70 hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
                   >
-                    <span class="grid h-7 w-7 place-items-center rounded-full bg-[#3F7D4E] text-xs font-bold text-white"
-                      >LC</span
+                    <span
+                      class="grid h-8 w-8 place-items-center rounded-full bg-emerald-800 text-xs font-bold text-emerald-100"
                     >
-                    Least Concern
+                      LC
+                    </span>
+                    <span>
+                      <span class="block text-sm font-medium text-stone-200"> Least Concern </span>
+                      <span class="mt-0.5 block text-[11px] text-stone-500"> IUCN Red List </span>
+                    </span>
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      class="ml-1 h-3.5 w-3.5 text-stone-500"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 4h9v9M16 4 8 12" />
+                    </svg>
                   </a>
+
+                  <!-- Seven-category indicator -->
                   <div
-                    class="mt-3 flex w-44 gap-1"
+                    class="mt-4 flex max-w-44 gap-1"
                     role="img"
-                    aria-label="IUCN scale: Least Concern is the safest of five categories"
+                    aria-label="Least Concern, the lowest-risk category on this simplified seven-category conservation scale"
                   >
-                    <span class="h-1.5 flex-1 rounded-full bg-[#3F7D4E]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
-                    <span class="h-1.5 flex-1 rounded-full bg-[#C9CCC4]"></span>
+                    <span class="h-1 flex-1 rounded-full bg-emerald-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                    <span class="h-1 flex-1 rounded-full bg-neutral-600"></span>
+                  </div>
+                  <p class="mt-2 text-[10px] text-stone-500">Global conservation status</p>
+                </div>
+              </div>
+
+              <!-- BIRD CALL PLAYER -->
+              <div class="mt-10 border-t border-white/10 pt-6">
+                <p class="mb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-stone-500">Listen to the bird</p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                  <button
+                    id="call-btn"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Play house sparrow call"
+                    class="group inline-flex shrink-0 items-center gap-3 rounded-full bg-stone-100 py-2 pl-2 pr-5 text-sm font-semibold text-neutral-900 transition-colors hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+                  >
+                    <span
+                      class="grid h-10 w-10 place-items-center rounded-full bg-neutral-800 text-stone-100 transition-colors group-hover:bg-neutral-900"
+                    >
+                      <svg id="icon-play" viewBox="0 0 24 24" class="ml-0.5 h-5 w-5 fill-current" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+
+                      <svg id="icon-stop" viewBox="0 0 24 24" class="hidden h-5 w-5 fill-current" aria-hidden="true">
+                        <rect x="6" y="6" width="12" height="12" rx="1.5" />
+                      </svg>
+                    </span>
+                    <span id="call-label">Play call</span>
+                  </button>
+
+                  <!-- Decorative waveform -->
+                  <div id="wave" class="flex h-9 items-center gap-1" aria-hidden="true">
+                    <span class="wave-bar h-3"></span>
+                    <span class="wave-bar h-5"></span>
+                    <span class="wave-bar h-2"></span>
+                    <span class="wave-bar h-7"></span>
+                    <span class="wave-bar h-4"></span>
+                    <span class="wave-bar h-6"></span>
+                    <span class="wave-bar h-3"></span>
+                    <span class="wave-bar h-5"></span>
+                    <span class="wave-bar h-2"></span>
+                    <span class="wave-bar h-4"></span>
+                    <span class="wave-bar h-7"></span>
+                  </div>
+                </div>
+
+                <p class="mt-4 text-xs leading-relaxed text-stone-500">
+                  Recorded in the field
+                  <span class="mx-1 text-stone-700">·</span>
+                  <span class="text-stone-400">Your recording credit here</span>
+                </p>
+
+                <audio id="call-audio" src="/audio/house-sparrow-call.mp3" preload="none"></audio>
+              </div>
+            </div>
+
+            <!-- RIGHT: FIELD NOTES -->
+            <div class="min-w-0 lg:pl-2">
+              <!-- Measurements -->
+              <div class="border-y border-white/10 py-6 sm:py-7">
+                <div class="mb-6 flex items-center justify-between gap-3">
+                  <h2
+                    class="font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-lg font-semibold text-stone-100"
+                  >
+                    At a glance
+                  </h2>
+                  <span class="text-[10px] uppercase tracking-[0.16em] text-stone-500"> Field notes 01 </span>
+                </div>
+
+                <dl class="grid grid-cols-2 gap-x-6 gap-y-7">
+                  <div>
+                    <dt class="text-[10px] font-medium uppercase tracking-[0.16em] text-stone-500">Length</dt>
+                    <dd class="mt-2 text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl">
+                      14–18 <span class="text-base font-normal text-stone-400">cm</span>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="text-[10px] font-medium uppercase tracking-[0.16em] text-stone-500">Weight</dt>
+                    <dd class="mt-2 text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl">
+                      24–40 <span class="text-base font-normal text-stone-400">g</span>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="text-[10px] font-medium uppercase tracking-[0.16em] text-stone-500">Wingspan</dt>
+                    <dd class="mt-2 text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl">
+                      19–25 <span class="text-base font-normal text-stone-400">cm</span>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="text-[10px] font-medium uppercase tracking-[0.16em] text-stone-500">Diet</dt>
+                    <dd class="mt-2 text-lg font-medium leading-snug text-stone-100">
+                      Seeds, grain <span class="text-stone-400">& scraps</span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Quick identification -->
+              <div class="mt-7 rounded-xl border border-white/10 bg-neutral-900/50 p-5 sm:p-7">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-[10px] font-medium uppercase tracking-[0.2em] text-amber-500">
+                      Learn to recognise it
+                    </p>
+                    <h2
+                      class="mt-2 font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-2xl font-semibold tracking-tight text-stone-100"
+                    >
+                      Field identification
+                    </h2>
+                  </div>
+
+                  <span class="font-serif text-3xl italic text-neutral-600" aria-hidden="true"> 01 </span>
+                </div>
+
+                <div class="mt-6 space-y-5">
+                  <div class="flex gap-4">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-600"></span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-stone-100">Male</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-stone-400">
+                        Grey crown, chestnut nape and a distinctive black bib.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-4">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-stone-500"></span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-stone-100">Female</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-stone-400">
+                        Plain buff-brown plumage with a pale stripe behind the eye.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-4">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-stone-500"></span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-stone-100">Where to look</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-stone-400">
+                        Look for noisy flocks around houses, cafés, farms and other places where people gather.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Call player: the one memorable element -->
-              <div class="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  id="call-btn"
-                  type="button"
-                  aria-pressed="false"
-                  class="group inline-flex items-center gap-3 rounded-full bg-[#2A2522] py-2.5 pl-2.5 pr-6 text-base font-semibold text-white transition-colors hover:bg-[#7B4326] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B4326]"
-                >
-                  <span class="grid h-10 w-10 place-items-center rounded-full bg-white text-[#2A2522]">
-                    <svg id="icon-play" viewBox="0 0 24 24" class="ml-0.5 h-5 w-5 fill-current" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                    <svg id="icon-stop" viewBox="0 0 24 24" class="hidden h-5 w-5 fill-current" aria-hidden="true">
-                      <rect x="6" y="6" width="12" height="12" rx="2" />
-                    </svg>
-                  </span>
-                  <span id="call-label">Play call</span>
-                </button>
-
-                <!-- waveform: still bars at rest, bouncing while playing -->
-                <div id="wave" class="flex h-8 items-center gap-1" aria-hidden="true">
-                  <i class="block h-3 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-6 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-4 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-7 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-3 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-5 w-1 rounded-full bg-[#7B4326]"></i>
-                  <i class="block h-2 w-1 rounded-full bg-[#7B4326]"></i>
-                </div>
-                <span class="text-xs text-[#5E5A54]">Recording: your credit here</span>
-              </div>
-              <audio id="call-audio" src="/audio/house-sparrow-call.mp3" preload="none"></audio>
-            </div>
-
-            <!-- RIGHT: facts + quick ID -->
-            <div class="flex flex-col gap-4">
-              <dl class="grid grid-cols-2 gap-3">
-                <div class="rounded-2xl bg-white/70 p-4">
-                  <dt class="text-sm text-[#5E5A54]">Length</dt>
-                  <dd class="mt-1 text-2xl font-bold">
-                    14–18 <span class="text-base font-medium text-[#5E5A54]">cm</span>
-                  </dd>
-                </div>
-                <div class="rounded-2xl bg-white/70 p-4">
-                  <dt class="text-sm text-[#5E5A54]">Weight</dt>
-                  <dd class="mt-1 text-2xl font-bold">
-                    24–40 <span class="text-base font-medium text-[#5E5A54]">g</span>
-                  </dd>
-                </div>
-                <div class="rounded-2xl bg-white/70 p-4">
-                  <dt class="text-sm text-[#5E5A54]">Wingspan</dt>
-                  <dd class="mt-1 text-2xl font-bold">
-                    19–25 <span class="text-base font-medium text-[#5E5A54]">cm</span>
-                  </dd>
-                </div>
-                <div class="rounded-2xl bg-white/70 p-4">
-                  <dt class="text-sm text-[#5E5A54]">Diet</dt>
-                  <dd class="mt-1 text-lg font-bold leading-tight">Seeds, grain, scraps</dd>
-                </div>
-              </dl>
-
-              <!-- Quick ID -->
-              <div class="rounded-2xl bg-[#2A2522] p-5 text-white">
-                <h2 class="text-base font-bold">Quick ID</h2>
-                <ul class="mt-3 space-y-2.5 text-[15px] leading-snug text-white/90">
-                  <li class="flex gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#C9824F]"></span
-                    ><span><b class="text-white">Male:</b> grey crown, chestnut nape, black bib</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#B9B3A8]"></span
-                    ><span><b class="text-white">Female:</b> plain buff-brown with a pale stripe behind the eye</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#B9B3A8]"></span
-                    ><span><b class="text-white">Where:</b> noisy flocks around houses, cafés and farms</span>
-                  </li>
-                </ul>
+              <!-- Short natural history introduction -->
+              <div class="mt-8 px-1">
+                <p class="font-serif text-lg leading-relaxed text-stone-300">
+                  A familiar neighbour in towns and villages, the House Sparrow is easy to overlook. Take a moment to
+                  watch a flock and you'll start noticing the differences between individuals.
+                </p>
               </div>
             </div>
           </div>
@@ -475,50 +631,50 @@
     </footer>
   </body>
 
-  <script type="module">
-    const audio = document.getElementById("call-audio");
-    const btn = document.getElementById("call-btn");
-    const label = document.getElementById("call-label");
-    const play = document.getElementById("icon-play");
-    const stop = document.getElementById("icon-stop");
-    const bars = document.querySelectorAll("#wave i");
+  <script>
+    (() => {
+      const button = document.getElementById("call-btn");
+      const audio = document.getElementById("call-audio");
+      const playIcon = document.getElementById("icon-play");
+      const stopIcon = document.getElementById("icon-stop");
+      const label = document.getElementById("call-label");
+      const wave = document.getElementById("wave");
 
-    // Staggered bounce, only for people who haven't asked for reduced motion
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const anims = reduce
-      ? []
-      : [...bars].map((bar, i) =>
-          bar.animate(
-            [
-              { transform: "scaleY(1)" },
-              { transform: "scaleY(0.35)" },
-              { transform: "scaleY(1.25)" },
-              { transform: "scaleY(1)" },
-            ],
-            { duration: 700 + i * 90, iterations: Infinity, delay: i * 60 },
-          ),
-        );
-    anims.forEach((a) => a.pause());
+      if (!button || !audio || button.dataset.initialized === "true") return;
+      button.dataset.initialized = "true";
 
-    function setPlaying(on) {
-      btn.setAttribute("aria-pressed", String(on));
-      label.textContent = on ? "Stop" : "Play call";
-      play.classList.toggle("hidden", on);
-      stop.classList.toggle("hidden", !on);
-      anims.forEach((a) => (on ? a.play() : a.pause()));
-    }
+      function updatePlayer(playing) {
+        button.setAttribute("aria-pressed", String(playing));
+        button.setAttribute("aria-label", playing ? "Stop house sparrow call" : "Play house sparrow call");
 
-    btn.addEventListener("click", () => {
-      if (audio.paused) {
-        audio.currentTime = 0;
-        audio.play();
-      } else {
-        audio.pause();
+        playIcon.classList.toggle("hidden", playing);
+        stopIcon.classList.toggle("hidden", !playing);
+        label.textContent = playing ? "Stop call" : "Play call";
+        wave.classList.toggle("is-playing", playing);
       }
-    });
-    audio.addEventListener("play", () => setPlaying(true));
-    audio.addEventListener("pause", () => setPlaying(false));
-    audio.addEventListener("ended", () => setPlaying(false));
+
+      button.addEventListener("click", async () => {
+        if (!audio.paused) {
+          audio.pause();
+          audio.currentTime = 0;
+          updatePlayer(false);
+          return;
+        }
+
+        try {
+          audio.currentTime = 0;
+          await audio.play();
+          updatePlayer(true);
+        } catch (error) {
+          updatePlayer(false);
+          console.error("Could not play the bird recording:", error);
+        }
+      });
+
+      audio.addEventListener("ended", () => updatePlayer(false));
+      audio.addEventListener("pause", () => updatePlayer(false));
+      audio.addEventListener("play", () => updatePlayer(true));
+    })();
   </script>
   <script type="module" src="/src/main.js"></script>
 </html>

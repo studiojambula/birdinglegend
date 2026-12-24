@@ -8,6 +8,37 @@
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/src/assets/images/icon/navicon.webp" type="image/svg+xml" />
     <link rel="alternate icon" href="/src/assets/images/icon/navicon.webp" />
+    <!-- Preload -->
+    <!-- Navbar assets -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/navbar/hamburger-closed-white.svg"
+      type="image/svg+xml"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/navbar/header-birding-legend-white.svg"
+      type="image/svg+xml"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/navbar/support-birding-legend-white.svg"
+      type="image/svg+xml"
+      media="(min-width: 768px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/navbar/support-birding-legend-white-underline.svg"
+      type="image/svg+xml"
+      media="(min-width: 768px)"
+    />
+    <link rel="prefetch" as="image" href="/images/navbar/hamburger-open-white.svg" type="image/svg+xml" />
     <!-- SEO -->
     <title>Birding Legend</title>
     <meta
@@ -22,7 +53,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://birdinglegend.com/" />
   </head>
-  <body class="antialiased bg-neutral-800">
+  <body class="antialiased bg-white">
     <!-- #region Navbar -->
     <header class="absolute inset-x-0 top-0 h-25">
       <nav
@@ -51,7 +82,7 @@
         <!-- Center: logo -->
         <a
           href="/"
-          class="relative z-20 col-start-2 row-start-1 justify-self-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          class="relative z-20 col-start-1 row-start-1 justify-self-start md:col-start-2 md:justify-self-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           aria-label="Home"
         >
           <img
@@ -98,7 +129,7 @@
     <aside
       id="side-menu"
       inert
-      class="fixed inset-y-0 left-0 z-40 w-[85%] max-w-sm -translate-x-full bg-neutral-800 pt-25 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none max-md:left-auto max-md:right-0 max-md:translate-x-full data-open:translate-x-0 border-r-2 border-white"
+      class="fixed inset-y-0 left-0 z-40 w-[85%] max-w-sm -translate-x-full bg-neutral-800 pt-25 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none max-md:left-auto max-md:right-0 max-md:translate-x-full data-open:translate-x-0"
       aria-label="Site menu"
     >
       <ul class="flex flex-col gap-2 px-6 py-6 md:px-10">
